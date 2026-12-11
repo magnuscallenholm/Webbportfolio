@@ -53,6 +53,14 @@
       "back.downloadCv": "Download CV",
       "back.flipBack": "FLIP BACK",
 
+      "sticker.label": "Teacher's pick. Show the teacher's review.",
+      "sticker.ring": "TEACHER'S PICK ★ TEACHER'S PICK ★",
+      "sticker.grade": "Feedback on my portfolio project · VG · June 2026",
+      "sticker.quote":
+        "“The best navbar I've seen from all my students! Well thought out throughout and professionally executed.”",
+      "sticker.role": "CEO, RECademy · instructor",
+      "sticker.readAll": "Read all references →",
+
       "experience.title": "Education & Work Experience",
       "experience.intro":
         "Here I present my education, recent work experience and the background that has shaped my interest in IT and development.",
@@ -213,6 +221,14 @@
       "back.references": "Referenser",
       "back.downloadCv": "Ladda ner CV",
       "back.flipBack": "VÄND TILLBAKA",
+
+      "sticker.label": "Lärarens val. Visa lärarens omdöme.",
+      "sticker.ring": "LÄRARENS VAL ★ LÄRARENS VAL ★",
+      "sticker.grade": "Omdöme på portfolioprojektet · VG · juni 2026",
+      "sticker.quote":
+        "“Bästa navbar jag sett från alla mina studenter! Bra tänkt rakt igenom och proffsigt genomfört.”",
+      "sticker.role": "VD, RECademy · utbildare",
+      "sticker.readAll": "Läs alla referenser →",
 
       "experience.title": "Utbildning & arbetslivserfarenhet",
       "experience.intro":
@@ -415,6 +431,8 @@
     }
 
     localStorage.setItem("portfolio-language", language);
+    // Säg till resten av sidan att språket har bytts
+    document.dispatchEvent(new CustomEvent("portfolio:languagechange"));
   }
 
   languageButtons.forEach((button) => {

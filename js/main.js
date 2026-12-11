@@ -364,3 +364,89 @@ if (pressMeButton && pressMeAudio) {
     pressMeAudio.play();
   });
 }
+
+/*========================
+  VG-KLISTERMÄRKE + OMDÖMET
+========================*/
+const vgSticker = document.querySelector(".vg-sticker");
+const vgStickerBtn = document.querySelector("#vgStickerBtn");
+const vgNote = document.querySelector("#vgNote");
+const vgQuoteSource = document.querySelector("#vgQuoteSource");
+const vgQuoteLetters = document.querySelector("#vgQuoteLetters");
+const vgReadAllBtn = document.querySelector("#vgReadAllBtn");
+
+// Samma villkor som media queryn för det handskrivna läget i CSS:en.
+// Ändrar du den ena måste du ändra den andra.
+const handwrittenMode = window.matchMedia(
+  "(min-width: 1600px) and (min-height: 850px)",
+);
+
+function setStickerOpen(isOpen) {
+  vgSticker.classList.toggle("is-open", isOpen);
+  vgStickerBtn.setAttribute("aria-expanded", String(isOpen));
+}
+
+// Delar upp citatet i en <span> per tecken. --i bestämmer när tecknet skrivs ut.
+function buildQuoteLetters() {
+  vgQuoteLetters.textContent = "";
+
+  [...vgQuoteSource.textContent.trim()].forEach(function (character, index) {
+    const letter = document.createElement("span");
+    letter.className = "vg-letter";
+    letter.textContent = character;
+    letter.style.setProperty("--i", index);
+    vgQuoteLetters.appendChild(letter);
+  });
+}
+
+buildQuoteLetters();
+
+// language.js säger till när språket byts (även när sidan laddas), då byggs citatet om
+document.addEventListener("portfolio:languagechange", buildQuoteLetters);
+
+// Hovra med mus i det handskrivna läget: öppna. Texten stannar kvar.
+vgStickerBtn.addEventListener("pointerenter", function (event) {
+  if (event.pointerType === "mouse" && handwrittenMode.matches) {
+    setStickerOpen(true);
+  }
+});
+
+// Klick, tryck eller Enter: handskrivet läge = öppna, popup-läge = växla
+vgStickerBtn.addEventListener("click", function () {
+  if (handwrittenMode.matches) {
+    setStickerOpen(true);
+  } else {
+    setStickerOpen(!vgSticker.classList.contains("is-open"));
+  }
+});
+
+// Popup-läget: klick utanför stänger
+document.addEventListener("click", function (event) {
+  if (handwrittenMode.matches) {
+    return;
+  }
+
+  if (!vgSticker.contains(event.target) && !vgNote.contains(event.target)) {
+    setStickerOpen(false);
+  }
+});
+
+// Popup-läget: Escape stänger
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && !handwrittenMode.matches) {
+    setStickerOpen(false);
+  }
+});
+
+// Vänd tillbaka: nollställ när vändningen är klar, så skrivs citatet ut igen nästa gång
+backToFrontBtn.addEventListener("click", function () {
+  setTimeout(function () {
+    setStickerOpen(false);
+  }, flipAnimationTime);
+});
+
+// "Läs alla referenser →" (popup-läget) öppnar samma vy som knappen Referenser
+vgReadAllBtn.addEventListener("click", function () {
+  setStickerOpen(false);
+  openPageMode("references-mode");
+});
