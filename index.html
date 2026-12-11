@@ -424,100 +424,11 @@
                 </div>
               </section>
 
-              <!-- VG-KLISTERMÄRKE + OMDÖMET: visas bara när CV-panelen är aktiv (styrs i CSS) -->
-              <div class="vg-sticker">
-                <button
-                  type="button"
-                  class="vg-sticker-btn"
-                  id="vgStickerBtn"
-                  aria-expanded="false"
-                  aria-controls="vgNote"
-                  aria-label="Teacher's pick. Show the teacher's review."
-                  data-i18n-aria-label="sticker.label"
-                >
-                  <svg class="vg-seal" viewBox="0 0 100 100" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="vgShine" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0" style="stop-color: var(--vg-light)" />
-                        <stop offset="0.55" style="stop-color: var(--vg-mid)" />
-                        <stop
-                          offset="0.78"
-                          style="stop-color: var(--vg-light)"
-                        />
-                        <stop offset="1" style="stop-color: var(--vg-dark)" />
-                      </linearGradient>
-                      <radialGradient id="vgCenter" cx="0.4" cy="0.35" r="0.75">
-                        <stop offset="0" style="stop-color: var(--vg-light)" />
-                        <stop offset="0.6" style="stop-color: var(--vg-mid)" />
-                        <stop offset="1" style="stop-color: var(--vg-dark)" />
-                      </radialGradient>
-                      <path
-                        id="vgRing"
-                        d="M50,50 m-31,0 a31,31 0 1,1 62,0 a31,31 0 1,1 -62,0"
-                      />
-                    </defs>
-
-                    <!-- taggig kant -->
-                    <polygon
-                      class="vg-line"
-                      fill="url(#vgShine)"
-                      stroke-width="0.6"
-                      points="50.0,1.0 55.1,4.7 60.9,2.2 65.1,7.0 71.3,5.9 74.3,11.4 80.6,11.7 82.2,17.8
-              88.3,19.4 88.6,25.7 94.1,28.7 93.0,34.9 97.8,39.1 95.3,44.9 99.0,50.0 95.3,55.1
-              97.8,60.9 93.0,65.1 94.1,71.3 88.6,74.3 88.3,80.6 82.2,82.2 80.6,88.3 74.3,88.6
-              71.3,94.1 65.1,93.0 60.9,97.8 55.1,95.3 50.0,99.0 44.9,95.3 39.1,97.8 34.9,93.0
-              28.7,94.1 25.7,88.6 19.4,88.3 17.8,82.2 11.7,80.6 11.4,74.3 5.9,71.3 7.0,65.1
-              2.2,60.9 4.7,55.1 1.0,50.0 4.7,44.9 2.2,39.1 7.0,34.9 5.9,28.7 11.4,25.7
-              11.7,19.4 17.8,17.8 19.4,11.7 25.7,11.4 28.7,5.9 34.9,7.0 39.1,2.2 44.9,4.7"
-                    />
-                    <circle
-                      class="vg-line"
-                      cx="50"
-                      cy="50"
-                      r="39.5"
-                      fill="url(#vgCenter)"
-                      stroke-width="0.8"
-                    />
-                    <circle
-                      class="vg-line"
-                      cx="50"
-                      cy="50"
-                      r="24"
-                      fill="none"
-                      stroke-width="0.5"
-                      opacity="0.55"
-                    />
-
-                    <!-- texten runt ringen -->
-                    <text
-                      class="vg-ink"
-                      font-family="Inter, sans-serif"
-                      font-weight="800"
-                      font-size="6.4"
-                    >
-                      <textPath
-                        href="#vgRing"
-                        textLength="190"
-                        lengthAdjust="spacing"
-                        data-i18n="sticker.ring"
-                      >
-                        TEACHER'S PICK ★ TEACHER'S PICK ★
-                      </textPath>
-                    </text>
-
-                    <!-- stjärnan i mitten -->
-                    <polygon
-                      class="vg-ink"
-                      points="50.0,35.0 53.7,44.9 64.3,45.4 56.0,51.9 58.8,62.1 50.0,56.3 41.2,62.1 44.0,51.9 35.7,45.4 46.3,44.9"
-                    />
-                  </svg>
-                </button>
-              </div>
-
+              <!-- LÄRARENS OMDÖME + STÄMPEL: visas på CV-sidan, skrivs fram när kortet har vänt (styrs i CSS) -->
               <div class="vg-note" id="vgNote">
                 <p class="vg-note-meta">
                   <span class="vg-grade" data-i18n="sticker.grade"
-                    >Grade for my portfolio project · June 2026</span
+                    >Feedback on my portfolio project · VG · June 2026</span
                   >
                 </p>
 
@@ -536,17 +447,13 @@
                 </p>
 
                 <div class="vg-note-person">
-                  <picture>
-                    <source
-                      media="(min-width: 1600px) and (min-height: 850px)"
-                      srcset="assets/images/references/ref-richard-full.webp"
-                    />
-                    <img
-                      src="assets/images/references/ref-richard.webp"
-                      alt=""
-                      class="vg-avatar"
-                    />
-                  </picture>
+                  <!-- Bilden visas bara på stora skärmar. loading="lazy" gör att den inte laddas där den är dold -->
+                  <img
+                    src="assets/images/references/ref-richard-full.webp"
+                    alt=""
+                    class="vg-avatar"
+                    loading="lazy"
+                  />
                   <div>
                     <p class="vg-name">Richard Erdös Chalk</p>
                     <p class="vg-role" data-i18n="sticker.role">
@@ -560,16 +467,99 @@
                       >recademy.se ↗</a
                     >
                   </div>
-                </div>
 
-                <button
-                  type="button"
-                  class="vg-more"
-                  id="vgReadAllBtn"
-                  data-i18n="sticker.readAll"
-                >
-                  Read all references →
-                </button>
+                  <!-- Stämpeln: texten byts av language.js (VÄL GODKÄND / APPROVED) -->
+                  <svg
+                    class="vg-stamp"
+                    viewBox="0 0 220 86"
+                    role="img"
+                    aria-label="Tested and approved"
+                    data-i18n-aria-label="sticker.stampLabel"
+                  >
+                    <defs>
+                      <!-- Brus som gör att bläcket ser slitet ut, som en riktig stämpel -->
+                      <filter
+                        id="vgStampInk"
+                        x="-5%"
+                        y="-5%"
+                        width="110%"
+                        height="110%"
+                      >
+                        <feTurbulence
+                          type="fractalNoise"
+                          baseFrequency="0.85"
+                          numOctaves="2"
+                          seed="4"
+                          result="noise"
+                        />
+                        <feColorMatrix
+                          in="noise"
+                          type="matrix"
+                          values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.3"
+                          result="mask"
+                        />
+                        <feComposite
+                          in="SourceGraphic"
+                          in2="mask"
+                          operator="in"
+                        />
+                      </filter>
+                    </defs>
+
+                    <g filter="url(#vgStampInk)">
+                      <rect
+                        x="3"
+                        y="3"
+                        width="214"
+                        height="80"
+                        rx="8"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="5"
+                      />
+                      <rect
+                        x="10"
+                        y="10"
+                        width="200"
+                        height="66"
+                        rx="4"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                      />
+                      <!-- Översta raden, liten: TESTAD OCH / TESTED AND -->
+                      <text
+                        x="110"
+                        y="34"
+                        text-anchor="middle"
+                        textLength="150"
+                        lengthAdjust="spacing"
+                        fill="currentColor"
+                        font-family="Inter, sans-serif"
+                        font-size="16"
+                        font-weight="800"
+                        data-i18n="sticker.stampTop"
+                      >
+                        TESTED AND
+                      </text>
+                      <!-- Stora raden: GODKÄND / APPROVED. textLength gör att ordet fyller stämpeln -->
+                      <text
+                        x="110"
+                        y="64"
+                        text-anchor="middle"
+                        textLength="176"
+                        lengthAdjust="spacing"
+                        fill="currentColor"
+                        font-family="Inter, sans-serif"
+                        font-size="27"
+                        font-weight="900"
+                        data-i18n="sticker.stamp"
+                      >
+                        APPROVED
+                      </text>
+                    </g>
+                  </svg>
+                </div>
               </div>
 
               <button type="button" class="flip-back-btn" id="backToFrontBtn">

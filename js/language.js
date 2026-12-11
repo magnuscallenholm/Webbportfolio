@@ -53,13 +53,9 @@
       "back.downloadCv": "Download CV",
       "back.flipBack": "FLIP BACK",
 
-      "sticker.label": "Teacher's pick. Show the teacher's review.",
-      "sticker.ring": "TEACHER'S PICK ★ TEACHER'S PICK ★",
-      "sticker.grade": "Feedback on my portfolio project · VG · June 2026",
-      "sticker.quote":
-        "“The best navbar I've seen from all my students! Well thought out throughout and professionally executed.”",
-      "sticker.role": "CEO, RECademy · instructor",
-      "sticker.readAll": "Read all references →",
+      "sticker.stampTop": "TESTED AND",
+      "sticker.stamp": "APPROVED",
+      "sticker.stampLabel": "Tested and approved",
 
       "experience.title": "Education & Work Experience",
       "experience.intro":
@@ -222,13 +218,9 @@
       "back.downloadCv": "Ladda ner CV",
       "back.flipBack": "VÄND TILLBAKA",
 
-      "sticker.label": "Lärarens val. Visa lärarens omdöme.",
-      "sticker.ring": "LÄRARENS VAL ★ LÄRARENS VAL ★",
-      "sticker.grade": "Omdöme på portfolioprojektet · VG · juni 2026",
-      "sticker.quote":
-        "“Bästa navbar jag sett från alla mina studenter! Bra tänkt rakt igenom och proffsigt genomfört.”",
-      "sticker.role": "VD, RECademy · utbildare",
-      "sticker.readAll": "Läs alla referenser →",
+      "sticker.stampTop": "TESTAD OCH",
+      "sticker.stamp": "GODKÄND",
+      "sticker.stampLabel": "Testad och godkänd",
 
       "experience.title": "Utbildning & arbetslivserfarenhet",
       "experience.intro":
