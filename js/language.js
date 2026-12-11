@@ -53,6 +53,10 @@
       "back.downloadCv": "Download CV",
       "back.flipBack": "FLIP BACK",
 
+      "sticker.grade": "Feedback on my portfolio project · VG · June 2026",
+      "sticker.quote":
+        "“The best navbar I've seen from all my students! Well thought out throughout and professionally executed.”",
+      "sticker.role": "CEO, RECademy · instructor",
       "sticker.stampTop": "TESTED AND",
       "sticker.stamp": "APPROVED",
       "sticker.stampLabel": "Tested and approved",
@@ -218,6 +222,10 @@
       "back.downloadCv": "Ladda ner CV",
       "back.flipBack": "VÄND TILLBAKA",
 
+      "sticker.grade": "Omdöme på portfolioprojektet · VG · juni 2026",
+      "sticker.quote":
+        "“Bästa navbar jag sett från alla mina studenter! Bra tänkt rakt igenom och proffsigt genomfört.”",
+      "sticker.role": "VD, RECademy · utbildare",
       "sticker.stampTop": "TESTAD OCH",
       "sticker.stamp": "GODKÄND",
       "sticker.stampLabel": "Testad och godkänd",
