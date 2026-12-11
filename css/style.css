@@ -1697,3 +1697,486 @@ body.contact-mode .contact-section {
   font-weight: 800;
   color: var(--heading-color);
 }
+/*========================
+  VG-KLISTERMÄRKE (BAKSIDAN)
+========================*/
+.vg-sticker {
+  /* Färgerna för märket. Byt till röd genom att lägga till klassen vg-sticker--red */
+  --vg-light: #fff4d6;
+  --vg-mid: #d6ad76;
+  --vg-dark: #a8763c;
+  --vg-line: #8a5f2c;
+  --vg-ink: #3b2810;
+
+  position: absolute;
+  top: 8.5%;
+  left: 71%;
+  width: 22%;
+  aspect-ratio: 1 / 1;
+  z-index: 3;
+
+  display: none; /* dolt tills CV-panelen är aktiv */
+}
+
+.vg-sticker--red {
+  --vg-light: #ff8a7a;
+  --vg-mid: #e3322f;
+  --vg-dark: #9e1414;
+  --vg-line: #6e0c0c;
+  --vg-ink: #fff4ea;
+}
+
+/* Visa bara märket på CV-sidan, inte på projektsidan */
+#cv-panel.is-active ~ .vg-sticker {
+  display: block;
+}
+
+.vg-sticker-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.vg-sticker-btn:focus-visible {
+  outline: 2px solid rgba(0, 183, 255, 0.9);
+  outline-offset: 4px;
+}
+
+.vg-seal {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.vg-line {
+  stroke: var(--vg-line);
+}
+
+.vg-ink {
+  fill: var(--vg-ink);
+}
+
+/*========================
+  OMDÖMET – MOBIL OCH LÅGA SKÄRMAR (popup under märket)
+========================*/
+.vg-note {
+  --vg-ink-color: #1c1712;
+
+  position: absolute;
+  top: calc(23.2% + 10px); /* precis under märket */
+  right: 9.2%;
+  z-index: 3;
+  width: min(20rem, 80vw);
+  box-sizing: border-box;
+  padding: 18px 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  text-align: left;
+  font-family: var(--font-body);
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(7, 13, 28, 0.96);
+  border: 1px solid rgba(0, 183, 255, 0.35);
+  border-radius: 16px;
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(0, 183, 255, 0.15);
+
+  /* Stängd: osynlig OCH går inte att hovra/klicka på */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s;
+}
+
+/* Omdömet hör bara till CV-sidan */
+#cv-panel:not(.is-active) ~ .vg-note {
+  display: none;
+}
+
+/* Osynlig "bro" över glappet så popupen inte stängs när musen går ner till den */
+.vg-note::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 12px;
+}
+
+/* Den lilla pilen upp mot märket */
+.vg-note::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: 34px;
+  width: 14px;
+  height: 14px;
+  background: rgba(7, 13, 28, 0.96);
+  border-left: 1px solid rgba(0, 183, 255, 0.35);
+  border-top: 1px solid rgba(0, 183, 255, 0.35);
+  transform: rotate(45deg);
+}
+
+/* ÖPPEN: klassen is-open sätts på märket i JS */
+.vg-sticker.is-open .vg-sticker-btn {
+  transform: rotate(-4deg) scale(1.06);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.4));
+}
+
+.vg-sticker.is-open ~ .vg-note {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* Hover öppnar popupen, men bara på musenheter som INTE har det handskrivna läget */
+@media (hover: hover) and (max-width: 1599px),
+  (hover: hover) and (max-height: 849px) {
+  .vg-sticker:hover .vg-sticker-btn {
+    transform: rotate(-4deg) scale(1.06);
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.4));
+  }
+
+  .vg-sticker:hover ~ .vg-note,
+  .vg-note:hover {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+/* Innehållet */
+.vg-note-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.vg-note-quote {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--heading-color);
+}
+
+/* Bara för skärmläsare: syns inte men läses upp */
+.vg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.vg-letter {
+  position: relative;
+}
+
+.vg-note-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vg-avatar {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  /* Bilden är frilagd (genomskinlig). I popupen får den en ljus cirkel bakom sig */
+  background: rgba(255, 247, 232, 0.92);
+}
+
+/* <picture> ska bara välja bild, inte påverka layouten */
+.vg-note-person picture {
+  display: contents;
+}
+
+.vg-name,
+.vg-role {
+  margin: 0;
+}
+
+.vg-name {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--heading-color);
+}
+
+.vg-role {
+  font-size: 0.75rem;
+}
+
+.vg-link,
+.vg-more {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #e3c08f;
+  text-decoration: none;
+}
+
+.vg-more {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.vg-link:hover,
+.vg-more:hover {
+  color: var(--heading-color);
+}
+
+/*========================
+  OMDÖMET – STOR DESKTOP (handskrivet i den tomma ytan under knapparna)
+  Från 1600 px bredd och 850 px höjd finns plats under knapparna
+========================*/
+@media (min-width: 1600px) and (min-height: 850px) {
+  .vg-sticker {
+    left: 67%;
+    width: 26%;
+  }
+
+  /* Samma element som popupen, men utan kort: texten ligger direkt på kartongen */
+  .vg-note {
+    /* 18% = där #cv-panel börjar, 18rem = rubriken + tre knappar + lite luft */
+    top: calc(18% + 18rem);
+    right: 15%;
+    left: 15%;
+    width: auto;
+    padding: 0;
+
+    /* Rutnät: bild till vänster om namn och betyg, citatet under */
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "photo name"
+      "photo grade"
+      "quote quote";
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 2px;
+
+    color: var(--text-color-package-back);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+  }
+
+  /* display: contents = wrappern "försvinner" och dess barn hamnar direkt i rutnätet */
+  .vg-note-meta,
+  .vg-note-person {
+    display: contents;
+  }
+
+  /* Hela överkroppen, frilagd direkt på kartongen. Står på den streckade linjen */
+  .vg-avatar {
+    grid-area: photo;
+    align-self: end;
+    width: 3.75rem;
+    height: auto;
+    border-radius: 0;
+    background: none;
+  }
+
+  .vg-note-person > div {
+    grid-area: name;
+    min-width: 0;
+  }
+
+  .vg-note-quote {
+    grid-area: quote;
+    margin-top: 6px;
+    padding-top: 4px;
+    border-top: 1.5px dashed rgba(43, 33, 24, 0.3);
+
+    font-family: "Caveat", cursive;
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--vg-ink-color);
+  }
+
+  .vg-grade {
+    grid-area: grade;
+    font-size: 0.7rem;
+    font-weight: 700;
+    opacity: 0.75;
+  }
+
+  .vg-note-person > div {
+    align-self: end;
+  }
+
+  .vg-name {
+    font-size: 0.82rem;
+    line-height: 1.25;
+    color: var(--text-color-package-back);
+  }
+
+  .vg-role {
+    font-size: 0.7rem;
+    line-height: 1.25;
+    opacity: 0.8;
+  }
+
+  .vg-note::before,
+  .vg-note::after,
+  .vg-more {
+    display: none;
+  }
+
+  /* Roll och länk på samma rad: "VD, RECademy · utbildare · recademy.se ↗" */
+  .vg-role,
+  .vg-link {
+    display: inline;
+  }
+
+  .vg-role::after {
+    content: " · ";
+  }
+
+  .vg-link {
+    font-size: 0.7rem;
+    color: var(--text-color-package-back);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .vg-link:hover {
+    color: var(--vg-ink-color);
+    text-decoration-thickness: 2px;
+  }
+
+  /* ANIMATIONEN: startar när märket får klassen is-open och körs en gång */
+  .vg-sticker.is-open ~ .vg-note .vg-avatar,
+  .vg-sticker.is-open ~ .vg-note .vg-note-person > div {
+    animation: vgFadeIn 0.45s ease both;
+  }
+
+  .vg-sticker.is-open ~ .vg-note .vg-grade {
+    animation: vgFadeIn 0.45s ease 0.15s both;
+  }
+
+  /* Varje bokstav har sin egen --i (0, 1, 2 ...) och väntar sin tur */
+  .vg-sticker.is-open ~ .vg-note .vg-letter {
+    animation: vgInk 0.3s ease-out both;
+    animation-delay: calc(var(--i) * 18ms + 380ms);
+  }
+
+  /* Pennan: syns precis när "sin" bokstav skrivs */
+  .vg-letter::after {
+    content: "";
+    position: absolute;
+    left: 80%;
+    bottom: 0.1em;
+    width: 0.75em;
+    height: 0.75em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='5.2,15.2 8.8,18.8 22.4,5.2 18.8,1.6' fill='%231b1b22'/%3E%3Cpolygon points='18.8,1.6 22.4,5.2 23.4,4.2 19.8,0.6' fill='%23c79f70'/%3E%3Cpolygon points='5.2,15.2 8.8,18.8 1.2,22.8' fill='%23d9c3a0'/%3E%3Cpolygon points='2.6,20.4 3.6,21.4 1.2,22.8' fill='%231b1b22'/%3E%3C/svg%3E")
+      no-repeat center / contain;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .vg-sticker.is-open ~ .vg-note .vg-letter::after {
+    animation: vgPen 40ms linear;
+    animation-delay: calc(var(--i) * 18ms + 380ms);
+  }
+
+  .vg-sticker.is-open ~ .vg-note .vg-letter:last-child::after {
+    animation: vgPenAway 0.9s ease-out;
+    animation-delay: calc(var(--i) * 18ms + 380ms);
+  }
+}
+
+@keyframes vgFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes vgInk {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@keyframes vgPen {
+  0%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes vgPenAway {
+  0%,
+  45% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, -8px);
+  }
+}
+
+/* Från 1800 px har förpackningen nått sin maxbredd (560 px), då får bilden vara större */
+@media (min-width: 1800px) and (min-height: 850px) {
+  .vg-avatar {
+    width: 5.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vg-sticker-btn,
+  .vg-note {
+    transition: none;
+  }
+
+  .vg-sticker.is-open ~ .vg-note *,
+  .vg-sticker.is-open ~ .vg-note .vg-letter::after {
+    animation: none !important;
+  }
+}
